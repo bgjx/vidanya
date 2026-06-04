@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Anya — Will you go out with me?</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="stage">
+      <h1 class="title">Anya, will you go out with me?</h1>
+      <p class="date">June 13</p>
+
+      <div class="buttons">
+        <button id="yesBtn" class="yes">YES</button>
+        <div id="balloonContainer" class="balloon-container" aria-hidden="false"></div>
+      </div>
+    </main>
+
+    <div id="heartField" class="heart-field" aria-hidden="true"></div>
+
+    <div id="modal" class="modal" role="dialog" aria-modal="true" hidden>
+      <div class="modal-content">
+        <button id="closeModal" class="close">✕</button>
+        <img id="modalImg" src="assets/anya.jpeg" alt="Photo" />
+        <h2>Congratulations..</h2>
+        <p class="congrats">you will be dating the coolest guy on earth!</p>
+        <div id="flowers" class="flowers" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <audio id="bgAudio" src="assets/prince.mp3" autoplay loop playsinline></audio>
+    <script src="script.js" defer></script>
+  </body>
+</html>

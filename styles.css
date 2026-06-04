@@ -1,0 +1,52 @@
+.root{
+}
+:root{
+  --pink-1: #F7C6D0;
+  --pink-2: #E85D75;
+  --pink-3: #B23A54;
+  --cream: #FFF1E8;
+  --deep: #3A1F2B;
+  --muted: #6b6b6b;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Poppins,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--muted)}
+.body{ }
+body{background:linear-gradient(180deg,var(--cream),#fff);display:flex;align-items:center;justify-content:center}
+.stage{width:100%;max-width:900px;padding:48px;text-align:center;position:relative;z-index:1}
+.title{font-size:2.6rem;margin:0 0 8px;font-family:'Playfair Display', Georgia, serif;font-weight:700;color:var(--deep)}
+.date{margin:0 0 24px;color:var(--muted);opacity:.85}
+.buttons{position:relative;display:flex;align-items:center;justify-content:center;gap:40px}
+.yes{background:linear-gradient(180deg,var(--pink-2),var(--pink-3));color:#fff;border:none;padding:18px 36px;border-radius:12px;font-size:1.45rem;cursor:pointer;box-shadow:0 12px 30px rgba(58,31,43,.08);font-weight:600}
+.yes:active{transform:translateY(1px)}
+.balloon-container{position:relative;width:400px;height:260px}
+.balloon{position:absolute;width:68px;height:88px;border-radius:52% 52% 46% 46%;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.94);font-weight:600;cursor:pointer;transition:left .25s ease,top .25s ease,transform .2s ease;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15),0 14px 28px rgba(58,31,43,.10);background:radial-gradient(circle at 35% 20%, rgba(255,255,255,.86), transparent 28%),linear-gradient(180deg, rgba(255,255,255,.28), rgba(0,0,0,.08)), var(--balloon-fill, rgba(255,255,255,.22));backdrop-filter:blur(2px);opacity:.98}
+.balloon::before{content:'';position:absolute;top:16%;left:32%;width:32px;height:22px;border-radius:50%;background:rgba(255,255,255,.55);filter:blur(1px);transform:rotate(-15deg);}
+.balloon::after{content:'';position:absolute;left:50%;bottom:-18px;width:2px;height:22px;background:rgba(58,31,43,.18);transform:translateX(-50%)}
+
+.heart-field{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.heart{position:absolute;left:50%;top:-36px;color:rgba(226,69,87,.48);font-size:20px;will-change:transform,opacity;animation-name:fallDown;animation-timing-function:ease-in;animation-fill-mode:forwards;}
+@keyframes fallDown{
+  0%{transform:translateY(-10vh) scale(0.9);opacity:.35}
+  10%{opacity:.6}
+  80%{opacity:.6}
+  100%{transform:translateY(110vh) scale(1.05);opacity:0}
+}
+
+/* Modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:24px;z-index:2}
+.modal[hidden]{display:none}
+.modal-content{background:#fff;border-radius:12px;padding:22px;position:relative;max-width:460px;width:100%;text-align:center;overflow:hidden;box-shadow:0 16px 40px rgba(45,35,48,.08)}
+.modal-content img{width:150px;height:150px;border-radius:50%;object-fit:cover;margin-bottom:14px;border:6px solid #fff;box-shadow:0 8px 20px rgba(64,48,64,.06)}
+.close{position:absolute;right:12px;top:8px;border:none;background:transparent;font-size:20px;cursor:pointer;color:#7a6b73}
+.congrats{font-weight:600;color:#3f2a33}
+
+/* falling flowers */
+.flowers{position:absolute;inset:0;pointer-events:none}
+.flower{position:absolute;font-size:22px;will-change:transform,opacity;animation-name:fall;animation-iteration-count:1;opacity:0}
+@keyframes fall{
+  0%{transform:translateY(-20vh) rotate(0);opacity:1}
+  100%{transform:translateY(120vh) rotate(360deg);opacity:0}
+}
+
+/* responsive */
+@media (max-width:640px){.yes{padding:18px 28px;font-size:1.2rem}.balloon-container{width:280px;height:200px}}
